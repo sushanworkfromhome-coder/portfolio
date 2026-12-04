@@ -45,6 +45,8 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
 
 ## SEO files
 - `home-automation-delhi/`, `-noida/`, `-gurgaon/`, `-ghaziabad/`, `-faridabad/` — city landing pages (each `index.html`)
+- `blog/` — blog index; each post is `blog/<slug>/index.html` and uses `assets/css/blog.css`. Add every new post to the
+  list in `blog/index.html` and to `sitemap.xml`
 - `privacy/` — privacy policy, `404.html` — not-found page (GitHub Pages uses it automatically)
 - `robots.txt`, `sitemap.xml` — when you add a page, add its URL to the sitemap and update `<lastmod>`
 - `CNAME` — tells GitHub Pages the custom domain; `.nojekyll` — serve files as-is

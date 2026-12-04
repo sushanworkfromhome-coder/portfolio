@@ -136,7 +136,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @keyframes lgpulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
 .main-nav { margin-left: auto; }
 .main-nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
-.main-nav a { position: relative; font-size: .92rem; font-weight: 500; color: rgba(255, 255, 255, .66); transition: color .2s; }
+.main-nav a { position: relative; white-space: nowrap; font-size: .92rem; font-weight: 500; color: rgba(255, 255, 255, .66); transition: color .2s; }
 .main-nav a:hover, .main-nav a.active { color: #fff; }
 .main-nav a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; border-radius: 2px; background: #22D3EE; }
 .nav-actions { display: flex; align-items: center; gap: 12px; }
@@ -525,7 +525,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .main-nav li { opacity: 0; transform: translateY(12px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
   .main-nav.open li { opacity: 1; transform: none; }
   .main-nav.open li:nth-child(2) { transition-delay: .04s; } .main-nav.open li:nth-child(3) { transition-delay: .08s; }
-  .main-nav.open li:nth-child(4) { transition-delay: .12s; } .main-nav.open li:nth-child(5) { transition-delay: .16s; }
+  .main-nav.open li:nth-child(4) { transition-delay: .12s; } .main-nav.open li:nth-child(5) { transition-delay: .16s; } .main-nav.open li:nth-child(6) { transition-delay: .2s; }
+  /* Six menu items: tighten spacing on mid-size screens */
   .main-nav li a { display: flex; align-items: center; justify-content: space-between; padding: 20px 2px; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em; color: #fff; }
   .main-nav li a::after { content: '→' !important; position: static !important; height: auto !important; background: none !important; font-size: 1.1rem; font-weight: 400; color: rgba(255, 255, 255, .45); }
   .main-nav li a.active { color: #67E8F9; }
@@ -676,3 +677,6 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .prose h2 { scroll-margin-top: calc(var(--header-h) + 16px); }
 .consent a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 [data-theme="dark"] .consent a { color: var(--accent); }
+
+/* Header menu with Blog: keep it on one line between 901px and 1180px */
+@media (min-width: 901px) and (max-width: 1180px) { .main-nav ul { gap: 18px; } .nav-wrap { gap: 18px; } .main-nav a { font-size: .88rem; } }

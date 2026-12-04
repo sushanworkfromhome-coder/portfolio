@@ -329,3 +329,16 @@
 
   var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* ---------- Opening the site straight from a folder (file://) ----------
+   Browsers show a folder listing for links like "blog/" or "../#pricing" when the site is
+   opened from your computer. Point those links at index.html instead. Online nothing changes. */
+(function () {
+  if (location.protocol !== 'file:') return;
+  Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+    var h = a.getAttribute('href');
+    if (/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(h)) return;
+    var m = h.match(/^([^?#]*)(.*)$/);
+    if (m[1] && m[1].slice(-1) === '/') a.setAttribute('href', m[1] + 'index.html' + m[2]);
+  });
+})();
