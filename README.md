@@ -39,9 +39,9 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
 ## Things to edit before launch
 - Phones: +91 93158 24206 and +91 96256 93696. WhatsApp chat opens +91 93158 24206 (`WHATSAPP` in `assets/js/main.js`)
 - Domain: `https://edgesmartspace.com` (no www) in canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and `CNAME`
-- Street address: removed for now. When you have one, add it to the footer and a `streetAddress`/`postalCode` to the JSON-LD
-  (it must match your Google Business Profile exactly)
-- Prices: the three packages (₹24,999 / ₹44,999 / ₹74,999 + GST) appear on the home page, every city page and the JSON-LD
+- Office address: F209/15B, Shaheen Bagh, Jamia Nagar, Okhla, New Delhi 110025 — in the footer, the contact section and the
+  JSON-LD `address` of every page (it must match your Google Business Profile exactly)
+- Prices: the three packages (starting from ₹24,999 / ₹44,999 / ₹74,999 + GST) appear on the home page, every city page and the JSON-LD
 
 ## SEO files
 - `home-automation-delhi/`, `-noida/`, `-gurgaon/`, `-ghaziabad/`, `-faridabad/` — city landing pages (each `index.html`)
