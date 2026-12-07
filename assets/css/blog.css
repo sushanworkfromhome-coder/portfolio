@@ -120,3 +120,6 @@
 @media (max-width: 560px) { .graphic { padding: 14px; } }
 .post figcaption .credit { display: block; margin-top: 4px; font-size: .78rem; }
 .post figcaption .credit a { color: var(--dim); }
+
+/* Neutral list marker for "stays the same" columns */
+.cmp-keep li::before { content: '–'; }
