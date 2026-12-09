@@ -123,3 +123,13 @@
 
 /* Neutral list marker for "stays the same" columns */
 .cmp-keep li::before { content: '–'; }
+
+/* Geyser schedule bar (24 h) */
+.sched { margin: 6px 0 0; }
+.sched-row { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; margin: 10px 0; }
+.sched-lab { font-weight: 600; font-size: .88rem; color: var(--text); }
+.sched-track { position: relative; height: 26px; border-radius: 8px; background: var(--accent-soft); overflow: hidden; }
+.sched-on { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; min-width: 4px; }
+.sched-waste { opacity: .45; }
+.sched-axis { display: flex; justify-content: space-between; margin-left: 96px; font-size: .74rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .sched-row { grid-template-columns: 1fr; gap: 4px; } .sched-axis { margin-left: 0; } }
