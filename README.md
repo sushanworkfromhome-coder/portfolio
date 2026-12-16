@@ -41,7 +41,7 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
 - Domain: `https://edgesmartspace.com` (no www) in canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and `CNAME`
 - Office address: F209/15B, Shaheen Bagh, Jamia Nagar, Okhla, New Delhi 110025 — in the footer, the contact section and the
   JSON-LD `address` of every page (it must match your Google Business Profile exactly)
-- Prices: the three packages (starting from ₹24,999 / ₹44,999 / ₹74,999 + GST) appear on the home page, every city page and the JSON-LD
+- Prices: the three packages (starting from ₹24,999 / ₹44,999 / ₹74,999, no GST added) appear on the home page, every city page and the JSON-LD
 
 ## SEO files
 - `home-automation-delhi/`, `-noida/`, `-gurgaon/`, `-ghaziabad/`, `-faridabad/` — city landing pages (each `index.html`)
