@@ -156,7 +156,7 @@ html.landing[data-scene="off"] {
   .behind svg text { font-size: 28px; }
   .room-top { grid-template-columns: 1fr; padding: 14px 0 16px; }
   .room-ctas { display: none; }
-  .room-view { height: auto; aspect-ratio: 1 / 1; max-height: 46svh; }
+  .room-view { width: 100%; height: min(100vw, 46svh); }
   .room-view img { object-position: 46% 60%; }
   .board-wrap { margin-top: -44px; }
   .board { padding: 12px 12px 10px; }
