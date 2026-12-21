@@ -133,3 +133,13 @@
 .sched-waste { opacity: .45; }
 .sched-axis { display: flex; justify-content: space-between; margin-left: 96px; font-size: .74rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .sched-row { grid-template-columns: 1fr; gap: 4px; } .sched-axis { margin-left: 0; } }
+
+/* Neutral wire diagrams */
+.nw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.dia .d-live { stroke: #C0392B; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .dia .d-live { stroke: #F1796B; }
+.dia .d-neu { stroke: var(--text); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dia .d-node { fill: var(--text); }
+.dia .d-small.d-on { fill: #fff; font-weight: 600; }
+[data-theme="dark"] .dia .d-small.d-on { fill: #0B0B0C; }
+@media (max-width: 560px) { .nw-pair { grid-template-columns: 1fr; } }
