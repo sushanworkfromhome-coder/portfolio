@@ -1,14 +1,11 @@
 <!doctype html>
-<html lang="en-IN" data-theme="light" class="no-js">
+<html lang="en-IN" data-theme="light" data-scene="day" class="no-js landing inner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-  /* Light mode by default; remember the visitor's choice. Runs before paint (no flash). */
+  /* Runs before paint: mark JS as available and respect reduced motion. */
   (function (d) {
-    var t = 'light';
-    try { if (localStorage.getItem('ess-theme') === 'dark') t = 'dark'; } catch (e) {}
-    d.setAttribute('data-theme', t);
     d.className = d.className.replace('no-js', 'js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' no-motion';
   })(document.documentElement);
@@ -16,8 +13,6 @@
 <title>Smart Lighting &amp; Touch Panels in Delhi NCR | Edge Smart Space</title>
 <meta name="description" content="Smart lighting and touch panel installation in Delhi NCR. Control lights, fans, AC and geyser by tap, voice or scene. From ₹24,499.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://edgesmartspace.com/smart-lighting/">
 <meta name="geo.region" content="IN-DL">
 <meta name="geo.placename" content="Delhi NCR">
@@ -39,12 +34,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/anek-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="../assets/img/render/mood_day-1600.webp" media="(min-width: 601px)" fetchpriority="high">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261221b">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261222a">
+<link rel="stylesheet" href="../assets/css/landing.css?v=20261222a">
+<link rel="stylesheet" href="../assets/css/pages.css?v=20261222a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["HomeAndConstructionBusiness","LocalBusiness"],"@id":"https://edgesmartspace.com/#business","name":"Edge Smart Space","description":"Home automation company in Delhi NCR: smart lighting, climate control, smart locks, cameras and motorised curtains for apartments, builder floors and villas.","url":"https://edgesmartspace.com/","email":"edgesmartspace@gmail.com","telephone":"+91 93158 24206","image":"https://edgesmartspace.com/assets/img/og-cover.jpg","logo":"https://edgesmartspace.com/assets/img/logo/logo-stacked@2x.png","priceRange":"From ₹24,499","currenciesAccepted":"INR","address":{"@type":"PostalAddress","streetAddress":"F209/15B, Shaheen Bagh, Jamia Nagar, Okhla","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110025","addressCountry":"IN"},"hasMap":"https://maps.app.goo.gl/HQ2ELFfrpk6VUBvB9","areaServed":[{"@type":"City","name":"Delhi"},{"@type":"City","name":"Noida"},{"@type":"City","name":"Greater Noida"},{"@type":"City","name":"Gurugram"},{"@type":"City","name":"Ghaziabad"},{"@type":"City","name":"Faridabad"},{"@type":"AdministrativeArea","name":"Delhi NCR"}],"contactPoint":[{"@type":"ContactPoint","telephone":"+91 93158 24206","contactType":"sales","areaServed":"IN","availableLanguage":["en","hi"]},{"@type":"ContactPoint","telephone":"+91 96256 93696","contactType":"customer support","areaServed":"IN","availableLanguage":["en","hi"]}],"knowsAbout":["Home automation","Smart home installation","Smart lighting","Smart door locks","CCTV cameras","Motorised curtains","Google Home","Amazon Alexa","Gate automation","Motion sensors"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Home automation","itemListElement":[{"@type":"Offer","name":"1 BHK home automation, starting price","priceCurrency":"INR","priceSpecification":{"@type":"PriceSpecification","minPrice":24499,"priceCurrency":"INR"}},{"@type":"Offer","name":"2 BHK home automation, starting price","priceCurrency":"INR","priceSpecification":{"@type":"PriceSpecification","minPrice":32499,"priceCurrency":"INR"}},{"@type":"Offer","name":"3 BHK home automation, starting price","priceCurrency":"INR","priceSpecification":{"@type":"PriceSpecification","minPrice":47499,"priceCurrency":"INR"}},{"@type":"Offer","name":"Penthouse or 4 BHK+ home automation, starting price","priceCurrency":"INR","priceSpecification":{"@type":"PriceSpecification","minPrice":56499,"priceCurrency":"INR"}}]}},{"@type":"Service","@id":"https://edgesmartspace.com/smart-lighting/#service","name":"Smart lighting & touch panels in Delhi NCR","serviceType":"Smart Lighting installation","provider":{"@id":"https://edgesmartspace.com/#business"},"areaServed":{"@type":"AdministrativeArea","name":"Delhi NCR"},"url":"https://edgesmartspace.com/smart-lighting/","description":"Smart lighting and touch panel installation in Delhi NCR. Control lights, fans, AC and geyser by tap, voice or scene. From ₹24,499."},{"@type":"WebPage","@id":"https://edgesmartspace.com/smart-lighting/#webpage","url":"https://edgesmartspace.com/smart-lighting/","name":"Smart Lighting & Touch Panels in Delhi NCR | Edge Smart Space","description":"Smart lighting and touch panel installation in Delhi NCR. Control lights, fans, AC and geyser by tap, voice or scene. From ₹24,499.","inLanguage":"en-IN","isPartOf":{"@id":"https://edgesmartspace.com/#website"},"about":{"@id":"https://edgesmartspace.com/smart-lighting/#service"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://edgesmartspace.com/"},{"@type":"ListItem","position":2,"name":"Smart Lighting","item":"https://edgesmartspace.com/smart-lighting/"}]},{"@type":"FAQPage","@id":"https://edgesmartspace.com/smart-lighting/#faq","mainEntity":[{"@type":"Question","name":"Do I need to change my switchboards?","acceptedAnswer":{"@type":"Answer","text":"No. Concealed in-wall relays fit behind the switch plates you already have, so your switches keep working and also become smart."}},{"@type":"Question","name":"Can I control lights with Alexa or Google Home?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything works natively in Google Home and Amazon Alexa, so you can use your voice, your phone or a Google Nest Hub display."}},{"@type":"Question","name":"Can it control fans, ACs and the geyser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fans get hum-free speed control, split ACs and TVs are controlled with a smart IR blaster, and a 30A heavy-load smart module schedules the geyser."}},{"@type":"Question","name":"How much does smart lighting cost?","acceptedAnswer":{"@type":"Answer","text":"Smart lighting starts from ₹24,499, with hidden modules behind your existing switches. Glass touch panels cost more."}}]}]}</script>
 </head>
 <body class="subpage">
@@ -69,11 +63,6 @@
       </div>
     </nav>
     <div class="nav-actions">
-      <button class="theme-switch" id="themeSwitch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <span class="knob" aria-hidden="true"></span>
-      </button>
       <a href="#contact" class="btn btn-primary btn-sm nav-cta">Book Consultation</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     </div>
@@ -85,7 +74,6 @@
   <div class="container city-hero-grid">
     <div class="city-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Smart Lighting</span></nav>
-      <p class="eyebrow">Edge Smart Space · Delhi NCR</p>
       <h1 id="city-title">Smart lighting &amp; touch panels in Delhi NCR</h1>
       <p class="lead">Make the switches you already have smart. Control every light, fan and AC with one tap, your voice or a wall panel — no rewiring and no wall chasing.</p>
       <div class="hero-ctas">
@@ -105,59 +93,55 @@
 <section class="section" aria-labelledby="why-title">
   <div class="container split city-split">
     <div class="rv city-intro">
-      <p class="eyebrow">Smart lighting installation</p>
       <h2 id="why-title">Smart lighting without breaking walls.</h2>
       <p>Concealed in-wall relays fit behind the switch plates you already have, so your existing switchboards become smart without new wiring. Lights, fans, ACs and the geyser can then be controlled from Google Home, Alexa, your phone or a touch display.</p><p>Set scenes like Daylight, Warm Evening, Movie or All Off, and switch the whole room in one tap.</p>
     </div>
-    <div class="city-points"><article class="card rv" style="--d:0.00s"><h3>Scenes, not switches</h3><p>Daylight, Warm Evening, Movie, Away — every light, curtain and AC changes in one tap.</p></article><article class="card rv" style="--d:0.05s"><h3>Fans &amp; geyser too</h3><p>Hum-free fan speed control and a 16A geyser timer that has hot water ready every morning.</p></article><article class="card rv" style="--d:0.10s"><h3>Keep your switch plates</h3><p>Concealed relays make your current switches smart. The installation is 100% reversible.</p></article></div>
+    <div class="city-points"><article class="card" style="--d:0.00s"><h3>Scenes, not switches</h3><p>Daylight, Warm Evening, Movie, Away — every light, curtain and AC changes in one tap.</p></article><article class="card" style="--d:0.05s"><h3>Fans &amp; geyser too</h3><p>Hum-free fan speed control and a 16A geyser timer that has hot water ready every morning.</p></article><article class="card" style="--d:0.10s"><h3>Keep your switch plates</h3><p>Concealed relays make your current switches smart. The installation is 100% reversible.</p></article></div>
   </div>
 </section>
 
 <section class="section section-alt" aria-labelledby="areas-title">
   <div class="container">
-    <div class="sec-head rv">
-      <p class="eyebrow">Coverage</p>
+    <div class="sec-head">
       <h2 id="areas-title">Available across Delhi NCR.</h2>
       <p class="lead">We install in all five NCR cities — apartments, builder floors, independent houses and villas.</p>
     </div>
-    <ul class="locality-list rv"><li><a href="../home-automation-delhi/">Delhi</a></li><li><a href="../home-automation-noida/">Noida</a></li><li><a href="../home-automation-gurgaon/">Gurgaon</a></li><li><a href="../home-automation-ghaziabad/">Ghaziabad</a></li><li><a href="../home-automation-faridabad/">Faridabad</a></li><li>Greater Noida West</li><li>Greater Faridabad</li></ul>
+    <ul class="locality-list"><li><a href="../home-automation-delhi/">Delhi</a></li><li><a href="../home-automation-noida/">Noida</a></li><li><a href="../home-automation-gurgaon/">Gurgaon</a></li><li><a href="../home-automation-ghaziabad/">Ghaziabad</a></li><li><a href="../home-automation-faridabad/">Faridabad</a></li><li>Greater Noida West</li><li>Greater Faridabad</li></ul>
   </div>
 </section>
 
-<section class="section" id="pricing" aria-labelledby="price-title">
+<section class="flats" id="pricing" aria-labelledby="price-title">
   <div class="container">
-    <div class="sec-head center rv">
-      <p class="eyebrow">Pricing</p>
+    <div class="sec-head center">
       <h2 id="price-title">Starting prices for every home.</h2>
     </div>
-    <ul class="price-grid rv">
-      <li><h3>1 BHK</h3><p><small>Starting from</small><b>₹24,499</b></p></li>
-      <li><h3>2 BHK</h3><p><small>Starting from</small><b>₹32,499</b></p></li>
-      <li><h3>3 BHK</h3><p><small>Starting from</small><b>₹47,499</b></p></li>
-      <li><h3>Penthouse or 4&nbsp;BHK+</h3><p><small>Starting from</small><b>₹56,499</b></p></li>
+    <ul class="flat-row">
+      <li class="flat" style="--w:6"><svg viewBox="0 0 6 6" aria-hidden="true"><rect x="0" y="0" width="6" height="3"/><circle cx="3" cy="1.5" r=".24"/><rect x="0" y="3" width="3.5" height="3"/><circle cx="1.75" cy="4.5" r=".24"/><rect x="3.5" y="3" width="2.5" height="1.5"/><circle cx="4.75" cy="3.75" r=".24"/><rect x="3.5" y="4.5" width="2.5" height="1.5"/><circle cx="4.75" cy="5.25" r=".24"/></svg><h3>1 BHK</h3><p>Starting from <b>₹24,499</b></p></li>
+      <li class="flat" style="--w:9"><svg viewBox="0 0 9 6" aria-hidden="true"><rect x="0" y="0" width="5.5" height="3.2"/><circle cx="2.75" cy="1.6" r=".24"/><rect x="5.5" y="0" width="3.5" height="3.2"/><circle cx="7.25" cy="1.6" r=".24"/><rect x="0" y="3.2" width="3.5" height="2.8"/><circle cx="1.75" cy="4.6" r=".24"/><rect x="3.5" y="3.2" width="2.5" height="2.8"/><circle cx="4.75" cy="4.6" r=".24"/><rect x="6" y="3.2" width="3" height="1.4"/><circle cx="7.5" cy="3.9" r=".24"/><rect x="6" y="4.6" width="3" height="1.4"/><circle cx="7.5" cy="5.3" r=".24"/></svg><h3>2 BHK</h3><p>Starting from <b>₹32,499</b></p></li>
+      <li class="flat" style="--w:11"><svg viewBox="0 0 11 7.5" aria-hidden="true"><rect x="0" y="0" width="5" height="4"/><circle cx="2.5" cy="2" r=".24"/><rect x="5" y="0" width="2.5" height="4"/><circle cx="6.25" cy="2" r=".24"/><rect x="7.5" y="0" width="3.5" height="4"/><circle cx="9.25" cy="2" r=".24"/><rect x="0" y="4" width="3.5" height="3.5"/><circle cx="1.75" cy="5.75" r=".24"/><rect x="3.5" y="4" width="3" height="3.5"/><circle cx="5" cy="5.75" r=".24"/><rect x="6.5" y="4" width="2.25" height="3.5"/><circle cx="7.625" cy="5.75" r=".24"/><rect x="8.75" y="4" width="2.25" height="1.2"/><circle cx="9.875" cy="4.6" r=".24"/><rect x="8.75" y="5.2" width="2.25" height="1.15"/><circle cx="9.875" cy="5.775" r=".24"/><rect x="8.75" y="6.35" width="2.25" height="1.15"/><circle cx="9.875" cy="6.925" r=".24"/></svg><h3>3 BHK</h3><p>Starting from <b>₹47,499</b></p></li>
+      <li class="flat" style="--w:13"><svg viewBox="0 0 13 9" aria-hidden="true"><rect x="0" y="0" width="5" height="3.5"/><circle cx="2.5" cy="1.75" r=".24"/><rect x="5" y="0" width="2.5" height="3.5"/><circle cx="6.25" cy="1.75" r=".24"/><rect x="7.5" y="0" width="3" height="3.5"/><circle cx="9" cy="1.75" r=".24"/><rect x="10.5" y="0" width="2.5" height="1.75"/><circle cx="11.75" cy="0.875" r=".24"/><rect x="10.5" y="1.75" width="2.5" height="1.75"/><circle cx="11.75" cy="2.625" r=".24"/><rect x="0" y="3.5" width="3" height="3"/><circle cx="1.5" cy="5" r=".24"/><rect x="3" y="3.5" width="3" height="3"/><circle cx="4.5" cy="5" r=".24"/><rect x="6" y="3.5" width="3" height="3"/><circle cx="7.5" cy="5" r=".24"/><rect x="9" y="3.5" width="2" height="3"/><circle cx="10" cy="5" r=".24"/><rect x="11" y="3.5" width="2" height="1.5"/><circle cx="12" cy="4.25" r=".24"/><rect x="11" y="5" width="2" height="1.5"/><circle cx="12" cy="5.75" r=".24"/><rect class="open" x="0" y="6.5" width="13" height="2.5"/><circle cx="6.5" cy="7.75" r=".24"/></svg><h3>Penthouse or 4&nbsp;BHK+</h3><p>Starting from <b>₹56,499</b></p></li>
     </ul>
-    <p class="price-cta"><a href="#contact" class="btn btn-primary">Get your free quote</a></p>
+    <a href="#contact" class="btn btn-primary">Get your free quote</a>
   </div>
 </section>
 
 <section class="section section-alt" aria-labelledby="how-title">
   <div class="container">
-    <div class="sec-head center rv"><p class="eyebrow">How it works</p><h2 id="how-title">From switchboard photos to a smart home.</h2></div>
-    <ol class="steps"><li class="rv" style="--d:0.00s"><h3>Virtual audit</h3><p>Send switchboard photos on WhatsApp. We check neutral lines and box depths before we quote.</p></li><li class="rv" style="--d:0.05s"><h3>Lab bench-testing</h3><p>Every device is tested and pre-paired in our lab, so nothing delays your install.</p></li><li class="rv" style="--d:0.10s"><h3>Quick install</h3><p>A clean install in roughly 4 hours.</p></li><li class="rv" style="--d:0.15s"><h3>Ongoing support</h3><p>Dedicated technical support after your home goes smart.</p></li></ol>
+    <div class="sec-head center"><h2 id="how-title">From switchboard photos to a smart home.</h2></div>
+    <ol class="steps"><li style="--d:0.00s"><h3>Virtual audit</h3><p>Send switchboard photos on WhatsApp. We check neutral lines and box depths before we quote.</p></li><li style="--d:0.05s"><h3>Lab bench-testing</h3><p>Every device is tested and pre-paired in our lab, so nothing delays your install.</p></li><li style="--d:0.10s"><h3>Quick install</h3><p>A clean install in roughly 4 hours.</p></li><li style="--d:0.15s"><h3>Ongoing support</h3><p>Dedicated technical support after your home goes smart.</p></li></ol>
   </div>
 </section>
 
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="container narrow-faq">
-    <div class="sec-head center rv"><p class="eyebrow">FAQs</p><h2 id="faq-title">Smart Lighting: FAQs.</h2></div>
-    <div class="faq"><details class="faq-item rv"><summary><h3>Do I need to change my switchboards?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>No. Concealed in-wall relays fit behind the switch plates you already have, so your switches keep working and also become smart.</p></details><details class="faq-item rv"><summary><h3>Can I control lights with Alexa or Google Home?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>Yes. Everything works natively in Google Home and Amazon Alexa, so you can use your voice, your phone or a Google Nest Hub display.</p></details><details class="faq-item rv"><summary><h3>Can it control fans, ACs and the geyser?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>Yes. Fans get hum-free speed control, split ACs and TVs are controlled with a smart IR blaster, and a 30A heavy-load smart module schedules the geyser.</p></details><details class="faq-item rv"><summary><h3>How much does smart lighting cost?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>Smart lighting starts from ₹24,499, with hidden modules behind your existing switches. Glass touch panels cost more.</p></details></div>
+    <div class="sec-head center"><h2 id="faq-title">Smart Lighting: FAQs.</h2></div>
+    <div class="faq"><details class="faq-item"><summary><h3>Do I need to change my switchboards?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>No. Concealed in-wall relays fit behind the switch plates you already have, so your switches keep working and also become smart.</p></details><details class="faq-item"><summary><h3>Can I control lights with Alexa or Google Home?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>Yes. Everything works natively in Google Home and Amazon Alexa, so you can use your voice, your phone or a Google Nest Hub display.</p></details><details class="faq-item"><summary><h3>Can it control fans, ACs and the geyser?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>Yes. Fans get hum-free speed control, split ACs and TVs are controlled with a smart IR blaster, and a 30A heavy-load smart module schedules the geyser.</p></details><details class="faq-item"><summary><h3>How much does smart lighting cost?</h3><span class="faq-ic" aria-hidden="true"></span></summary><p>Smart lighting starts from ₹24,499, with hidden modules behind your existing switches. Glass touch panels cost more.</p></details></div>
   </div>
 </section>
 
 <section class="section" id="contact" aria-labelledby="contact-title">
   <div class="container contact-grid">
-    <div class="rv">
-      <p class="eyebrow">Contact Us</p>
+    <div >
       <h2 id="contact-title">Book your free consultation.</h2>
       <p class="lead">Tell us about your home. Send switchboard photos on WhatsApp for a quick virtual audit, and we’ll come back with a clear quote.</p>
       <ul class="contact-list">
@@ -167,7 +151,7 @@
         <li><span>Office</span><a href="https://maps.app.goo.gl/HQ2ELFfrpk6VUBvB9" target="_blank" rel="noopener">F209/15B, Shaheen Bagh, Jamia Nagar, Okhla,<br>New Delhi 110025</a></li>
       </ul>
     </div>
-    <form class="form rv" id="contactForm" action="https://api.web3forms.com/submit" method="post" novalidate style="--d:.08s">
+    <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="post" novalidate style="--d:.08s">
       <!-- Form delivery: Web3Forms → edgesmartspace@gmail.com -->
       <input type="hidden" name="access_key" value="3a620a35-3105-49df-82b5-f52b960713db">
       <input type="hidden" name="subject" value="New consultation request — Edge Smart Space website">
@@ -270,6 +254,6 @@
   </button>
 </div>
 
-<script src="../assets/js/main.js?v=20261221a" defer></script>
+<script src="../assets/js/main.js?v=20261222a" defer></script>
 </body>
 </html>

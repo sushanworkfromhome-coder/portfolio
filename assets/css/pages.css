@@ -1,0 +1,89 @@
+/* City, service, blog, privacy and 404 pages. Loaded last, on top of the shared look in landing.css. */
+
+/* ---------- City and service pages ---------- */
+.inner .city-hero { padding: 0; }
+.inner .city-hero-grid { display: block; width: 100%; max-width: none; }
+.inner .city-copy { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 clamp(32px, 6vw, 96px); align-items: end; width: min(var(--container), 100% - 48px); margin-inline: auto; padding: clamp(20px, 3vw, 40px) 0 clamp(24px, 3vw, 40px); }
+.inner .crumbs { grid-column: 1 / -1; font-size: 1rem; }
+.inner .city-hero h1 { grid-row: 2 / span 3; align-self: end; margin: 0; font-size: clamp(2.6rem, 6.4vw, 5.8rem); font-weight: 650; font-stretch: 84%; line-height: .92; letter-spacing: -.03em; }
+.inner .city-hero .lead { margin-bottom: 20px; }
+.inner .city-hero .hero-ctas, .inner .city-hero .hero-trust { grid-column: 2; }
+.inner .city-hero .hero-trust { margin-top: 16px; font-size: 1rem; }
+.inner .city-photo { aspect-ratio: auto; height: clamp(280px, 52vh, 620px); border-radius: 0; box-shadow: none; }
+.inner .city-photo img { object-position: 50% 60%; }
+.inner .section { padding: clamp(64px, 8vw, 120px) 0; }
+.inner .section-alt { background: var(--surface); }
+.inner .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.inner .sec-head.center, .inner .sec-head.center .lead { margin-inline: 0; text-align: left; }
+.inner .flats .sec-head { margin: 0; }
+.inner .city-points { gap: 0; }
+.inner .city-points .card, .inner .auto-grid .card { padding: 22px 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; box-shadow: none; }
+.inner .city-points .card p { margin: 0; }
+.inner .locality-list { display: block; font-size: clamp(1.4rem, 2.7vw, 2.2rem); font-stretch: 86%; line-height: 1.35; }
+.inner .locality-list li { display: inline; padding: 0; border: 0; background: none; font-size: inherit; }
+.inner .locality-list li:not(:last-child)::after { content: ', '; }
+.inner .steps { gap: 0; }
+.inner .steps li { padding: 20px 24px 0 0; border-top: 2px solid var(--text); }
+.inner .steps li::before { color: var(--text); font-size: 1.1rem; letter-spacing: 0; }
+.inner .nearby { padding: 48px 0; background: var(--bg); border-top: 1px solid var(--line-2); }
+.inner .nearby-list a { padding: 0; border: 0; border-radius: 0; font-size: 1.1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.inner .nearby-list { gap: 10px 28px; }
+.inner .from .price { font-stretch: 84%; }
+
+/* ---------- Blog and other reading pages ---------- */
+.inner .prose-section { padding-top: clamp(24px, 4vw, 56px); }
+.inner .prose { max-width: 1000px; }
+.inner .prose h1 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-weight: 650; font-stretch: 84%; line-height: .96; letter-spacing: -.025em; margin-bottom: 20px; }
+.inner .prose > :is(p, ul, ol, h2, h3, .answer-box, .sources):not(.lead) { max-width: 700px; }
+.inner .prose > .post-list { max-width: none; }
+.inner .prose h2 { margin: 56px 0 14px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-stretch: 88%; line-height: 1.05; }
+.inner .prose h3 { font-size: 1.3rem; }
+.inner .prose > :is(p, ul, ol) { font-size: 1.125rem; line-height: 1.62; }
+.inner .prose .lead { max-width: 700px; font-size: 1.3rem; line-height: 1.45; }
+.inner .prose .post-meta { font-size: 1rem; }
+.inner .post a:not(.btn, .post-card) { color: var(--accent-ink); }
+.inner .answer-box { padding: 26px 28px; border: 0; border-radius: 12px; background: var(--text); }
+.inner .answer-box :is(p, strong) { color: #fff; }
+.inner .post .answer-box a { color: #BFE2F5; }
+.inner .post figure img { border-radius: 12px; }
+.inner .post figcaption { font-size: .98rem; }
+.inner .post figcaption .credit { font-size: .9rem; }
+.inner :is(.table-wrap, .graphic, .post-cta) { border: 0; border-radius: 12px; background: var(--surface); }
+.inner .post table { font-size: 1.02rem; }
+.inner .post thead th { font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.inner .post-cta { padding: clamp(24px, 4vw, 40px); }
+.inner .post-cta h2 { margin-top: 0; }
+.inner .driver-grid li, .inner .timeline li, .inner .cmp-col { border: 0; border-radius: 10px; }
+.inner .timeline { counter-reset: s; }
+.inner .timeline li { padding: 14px 14px 0 0; border-top: 2px solid var(--text); border-radius: 0; background: none; }
+.inner .timeline time { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.inner :is(.timeline, .driver-grid) span { font-size: .98rem; }
+.inner :is(.timeline, .driver-grid) strong { font-size: 1.08rem; }
+
+/* Blog index: the newest guide leads, the rest are a plain list */
+.inner .post .post-list { gap: 0; margin-top: 40px; }
+.inner .post-card.has-thumb { grid-template-columns: 240px 1fr; gap: 28px; padding: 26px 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
+.inner .post-card img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--surface); }
+.inner .post-card h2 { margin: 4px 0 8px; font-size: 1.65rem; }
+.inner .post-card:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.inner .post-list li:first-child .post-card { grid-template-columns: 1.3fr 1fr; gap: 36px; padding: 0 0 40px; border-top: 0; }
+.inner .post-list li:first-child h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+
+@media (max-width: 900px) {
+  .inner .city-copy { grid-template-columns: 1fr; }
+  .inner .city-hero h1 { grid-row: auto; margin-bottom: 16px; }
+  .inner .city-hero .hero-ctas, .inner .city-hero .hero-trust { grid-column: 1; }
+  .inner .city-photo { order: 0; height: 40vh; }
+  .inner .steps li { padding: 16px 16px 22px 0; }
+}
+@media (max-width: 600px) {
+  .inner .city-copy { width: calc(100% - 32px); }
+  .inner .post-list li:first-child .post-card, .inner .post-card.has-thumb { grid-template-columns: 1fr; gap: 14px; }
+  .inner .post-card h2 { font-size: 1.45rem; }
+  .inner .post tbody tr { border: 0; border-radius: 12px; background: var(--surface); }
+  .inner .table-wrap { background: none; }
+}
+.inner .nearby :is(h2, .eyebrow) { margin: 0 0 14px; font-size: 1.5rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.inner .steps li::before { content: counter(s); }
+.inner :is(.steps, .city-points, .auto-grid) p { font-size: 1.0625rem; line-height: 1.5; }
+.inner .dia .d-lab.d-on { fill: #fff; }
