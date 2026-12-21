@@ -16,17 +16,13 @@ assets/img/render/         Photoreal interior renders (WebP, 2 sizes each)
 assets/img/logo/           Logo files (SVG + PNG); the header/footer logo is inlined as a theme-aware symbol
 ```
 
-## Section order
-Hero → 01 Touch Panels → 02 Automatic Curtains → 03 Locks & CCTV → 04 Sensors & Gates → Solutions → Pricing → Contact → Footer
-
-## Light / dark mode
-- Loads in **light mode** by default. The sun/moon switch in the header changes theme; the choice is remembered per browser.
-- The hero photo also changes: daylight in light mode, dusk in dark mode.
-
-## Touch-panel moods
-Each scene key shows a separate render of the *same* room under different lighting (Daylight, Warm Evening, Cool Night,
-Movie, All Off). The other scenes download just before the section scrolls into view, so taps switch instantly.
-The dimmer slider adjusts brightness on top.
+## Home page (redesigned 21 Dec 2026)
+- Files: `index.html`, `assets/css/landing.css` (home page only, loads after `style.css`), `assets/js/landing.js`.
+- Font: Anek Latin (Ek Type, OFL licence), served from `assets/fonts/`.
+- The four switches set `data-scene` on `<html>` (`day`, `warm`, `movie`, `off`). The scene changes the room photo and every
+  page colour. Before 5 pm the page opens in `day`, after that in `warm`.
+- Order: room and switchboard, one day (6:40, 9:15, 7:05, 10:50), behind the switch, prices as floor plans, areas, FAQ, contact.
+- Other pages still use `style.css` and its light / dark switch.
 
 ## Automatic curtains
 A 16-frame render sequence is drawn on a canvas and blended frame-to-frame as you scroll, so the motion is continuous.
