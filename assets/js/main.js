@@ -48,11 +48,12 @@
   function menu(open) {
     nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    doc.body.style.overflow = open ? 'hidden' : '';
     if (open) header.classList.add('scrolled'); else onScroll();
   }
   if (toggle && nav) toggle.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
   if (nav) $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+  // Tap outside the menu closes it
+  if (toggle && nav) doc.addEventListener('click', function (e) { if (nav.classList.contains('open') && !header.contains(e.target)) menu(false); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (nav) menu(false); closeWA(); } });
 
   // Active nav link
@@ -263,7 +264,6 @@
   }
   $$('.cur-toggle button').forEach(function (b) { b.addEventListener('click', function () { setCur(b.dataset.cur); }); });
   try { if (localStorage.getItem('ess-cur') === 'usd') setCur('usd'); } catch (e) {}
-  $$('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { var s = $('#f-plan'); if (s && a.dataset.plan) s.value = a.dataset.plan; }); });
 
   /* ---------- WhatsApp ---------- */
   var waHref = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(WA_MSG);
@@ -304,7 +304,7 @@
     if (form.elements.botcheck.checked || Date.now() - startedAt < 3000) { status.className = 'form-status ok'; status.textContent = 'Thank you! We will be in touch shortly.'; return; }
     var f = form.elements;
     var data = { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), property: f.property.value,
-      package: f.plan.value || 'Not sure yet', interests: $$('input[name="interests[]"]:checked', form).map(function (c) { return c.value; }).join(', ') || '—',
+      interests: $$('input[name="interests[]"]:checked', form).map(function (c) { return c.value; }).join(', ') || '—',
       message: f.message.value.trim() || '(no details provided)' };
     if (f.city && f.city.value) data.city = f.city.value;
     data.page = location.pathname;

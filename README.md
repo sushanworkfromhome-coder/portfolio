@@ -41,14 +41,12 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
 - Domain: `https://edgesmartspace.com` (no www) in canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and `CNAME`
 - Office address: F209/15B, Shaheen Bagh, Jamia Nagar, Okhla, New Delhi 110025 — in the footer, the contact section and the
   JSON-LD `address` of every page (it must match your Google Business Profile exactly)
-- Prices: four plans (Basic, Standard, Premium, Luxury) for 1, 2 and 3 BHK, plus "from" prices for penthouses and villas.
-  They appear in the pricing section of the home page, every city and service page, the JSON-LD, the blog posts,
-  `smart-home-price-calculator/` (prices inside its script) and `site-visit/data.js`. Change them everywhere together.
+- Price: the site shows one starting price, ₹22,499, for every home size. It appears in the pricing section and FAQs of the home,
+  city and service pages, the meta descriptions and the JSON-LD. The full plan prices are in the blog posts, mainly
+  `blog/home-automation-cost-delhi-ncr/` and the staff tool (`site-visit/data.js`).
 
-## Price calculator and staff tool
-- `smart-home-price-calculator/` — public builder: pick home and plan, change devices room by room, send on WhatsApp or
-  "Request a call" (Web3Forms, same key as the contact form). Plan cards link to it with `?home=2&plan=Standard`
-  (`home=ph` for penthouse).
+## Staff tool
+- `smart-home-price-calculator/` was removed on 21 Dec 2026; the folder only redirects old links to the pricing section.
 - `site-visit/` — staff-only quote tool with PDF export. It has `noindex`, is not linked anywhere and is not in the
   sitemap. Supplier costs are encrypted in `data.js` and unlock with the staff password (not stored in this repo).
   Drafts are saved in the browser of the device used.
