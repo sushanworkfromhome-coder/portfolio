@@ -1,4 +1,5 @@
-/* Home page only. The four switches in the hero set data-scene on <html>; every colour below follows it. */
+/* Shared look for every page. On the home page the four switches set data-scene on <html> and every colour follows it;
+   Morning is the sky at 7 am, Evening the sky at dusk, so the page is the colour outside the window. */
 @font-face { font-family: 'Anek Latin'; src: url('../fonts/anek-latin.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
 @font-face { font-family: 'Anek Latin'; src: url('../fonts/anek-latin-rupee.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; unicode-range: U+20B9; }
 
@@ -11,16 +12,16 @@ html.landing {
   --shadow: none; --shadow-sm: none; --danger: #A81E14;
 }
 html.landing[data-scene="warm"] {
-  --bg: #EFA83C; --bg-2: #EFA83C; --surface: #F8C878; --surface-2: #F4B95C;
-  --text: #2A1303; --muted: #4A2609; --dim: #5C3312; --line: rgba(42, 19, 3, .24); --line-2: rgba(42, 19, 3, .4);
-  --accent: #6E2A00; --accent-ink: #6A2800; --accent-soft: rgba(110, 42, 0, .14);
-  --btn-bg: #2A1303; --btn-text: #FFE9C7; --btn-hover: #472409; --lit: #FFE3A6; --bulb: #B34700; --danger: #8A1008;
+  --bg: #D9CDE3; --bg-2: #D9CDE3; --surface: #EBE3F0; --surface-2: #E2D8EA;
+  --text: #2A1C3A; --muted: #4B3B5D; --dim: #5E4E70; --line: rgba(42, 28, 58, .18); --line-2: rgba(42, 28, 58, .32);
+  --accent: #6A3596; --accent-ink: #5E2C88; --accent-soft: rgba(106, 53, 150, .13);
+  --btn-bg: #2A1C3A; --btn-text: #fff; --btn-hover: #402C57; --lit: #FFD98C; --bulb: #B45F00; --danger: #A3123A;
 }
 html.landing[data-scene="movie"] {
-  color-scheme: dark; --bg: #32130B; --bg-2: #32130B; --surface: #451E12; --surface-2: #52271A;
-  --text: #FFDDB0; --muted: #E3B78B; --dim: #C79870; --line: rgba(255, 200, 140, .2); --line-2: rgba(255, 200, 140, .36);
-  --accent: #FFB04D; --accent-ink: #FFC274; --accent-soft: rgba(255, 176, 77, .16);
-  --btn-bg: #FFB04D; --btn-text: #32130B; --btn-hover: #FFC274; --lit: #6E3412; --bulb: #FFB04D; --danger: #FF9C8A;
+  color-scheme: dark; --bg: #201829; --bg-2: #201829; --surface: #2C2238; --surface-2: #382C46;
+  --text: #F3EAF7; --muted: #C6B8D0; --dim: #A899B5; --line: rgba(240, 225, 255, .14); --line-2: rgba(240, 225, 255, .28);
+  --accent: #F2C27A; --accent-ink: #F6D09A; --accent-soft: rgba(242, 194, 122, .15);
+  --btn-bg: #F2C27A; --btn-text: #201829; --btn-hover: #F8D7A3; --lit: #4A3A55; --bulb: #F2C27A; --danger: #FF9DB0;
 }
 html.landing[data-scene="off"] {
   color-scheme: dark; --bg: #171C30; --bg-2: #171C30; --surface: #222941; --surface-2: #2B3350;
@@ -125,9 +126,9 @@ html.landing[data-scene="off"] {
 .places p { margin: 0; font-size: clamp(1.9rem, 5vw, 4rem); font-weight: 500; font-stretch: 84%; line-height: 1.12; letter-spacing: -.02em; }
 .places a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; text-decoration-color: var(--accent); }
 .places a:hover { text-decoration-thickness: 5px; }
-.landing #faq { padding: clamp(72px, 9vw, 130px) 0; background: var(--surface); }
-.landing #faq .container { max-width: none; display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px clamp(32px, 6vw, 96px); }
-.landing #faq .sec-head { margin: 0; text-align: left; }
+.landing section#faq { padding: clamp(72px, 9vw, 130px) 0; background: var(--surface); }
+.landing section#faq .container { max-width: none; display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px clamp(32px, 6vw, 96px); }
+.landing section#faq .sec-head { margin: 0; text-align: left; }
 .landing .faq { gap: 0; }
 .landing .faq-item { border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
 .landing .faq-item summary { padding: 18px 0; }
@@ -137,7 +138,7 @@ html.landing[data-scene="off"] {
 .landing .field :is(input, select, textarea) { border-radius: 8px; font-size: 1.05rem; }
 .landing .field label, .landing .field legend, .landing .chip span, .landing .consent, .landing .contact-list span { font-size: 1rem; }
 .landing .contact-list .phones { font-size: 1.0625rem; }
-.landing .site-footer { font-family: var(--font); border-radius: 0; }
+.landing .site-footer { font-family: var(--font); border-radius: 0; background: #0B1D27; }
 
 /* wrought-iron gate instead of neon */
 .landing .gate-leaf { background: repeating-linear-gradient(90deg, #C8CDD6 0 4px, transparent 4px 20px), linear-gradient(#C8CDD6, #C8CDD6) top / 100% 5px no-repeat, linear-gradient(#C8CDD6, #C8CDD6) bottom / 100% 5px no-repeat; }
@@ -160,7 +161,7 @@ html.landing[data-scene="off"] {
   .board-wrap { margin-top: -44px; }
   .board { padding: 12px 12px 10px; }
   .rocker { height: 104px; }
-  .moment .container, .behind .container, .landing #faq .container { grid-template-columns: 1fr; }
+  .moment .container, .behind .container, .landing section#faq .container { grid-template-columns: 1fr; }
   .flat-row { --u: 9px; grid-template-columns: 1fr; gap: 0; }
   .flat { display: grid; grid-template-columns: calc(13 * var(--u)) 1fr; column-gap: 26px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line-2); }
   .flat svg { grid-row: 1 / 3; }

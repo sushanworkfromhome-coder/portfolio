@@ -17,12 +17,12 @@ assets/img/logo/           Logo files (SVG + PNG); the header/footer logo is inl
 ```
 
 ## Home page (redesigned 21 Dec 2026)
-- Files: `index.html`, `assets/css/landing.css` (home page only, loads after `style.css`), `assets/js/landing.js`.
+- Files: `index.html`, `assets/css/landing.css` (shared look, loads after `style.css`), `assets/js/landing.js`.
 - Font: Anek Latin (Ek Type, OFL licence), served from `assets/fonts/`.
 - The four switches set `data-scene` on `<html>` (`day`, `warm`, `movie`, `off`). The scene changes the room photo and every
-  page colour. Before 5 pm the page opens in `day`, after that in `warm`.
+  page colour. The page always opens in `day`.
 - Order: room and switchboard, one day (6:40, 9:15, 7:05, 10:50), behind the switch, prices as floor plans, areas, FAQ, contact.
-- Other pages still use `style.css` and its light / dark switch.
+- All other pages use the same look in `day` colours: `style.css`, then `blog.css` (posts), `landing.css` and `pages.css`.
 
 ## Automatic curtains
 A 16-frame render sequence is drawn on a canvas and blended frame-to-frame as you scroll, so the motion is continuous.
