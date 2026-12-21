@@ -637,10 +637,12 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 [data-theme="dark"] .consent a { color: var(--accent); }
 
 
-/* ---------- Pricing: one starting price ---------- */
-.price-card { max-width: 520px; margin: 0 auto; padding: clamp(32px, 6vw, 48px) clamp(22px, 5vw, 44px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); text-align: center; }
-.price-for { margin: 0 0 18px; font-weight: 600; }
-.price-big { margin: 0 0 18px; }
-.price-big small { display: block; color: var(--muted); font-size: .95rem; }
-.price-big b { display: block; font-size: clamp(3rem, 12vw, 4.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
-.price-note { margin: 0 auto 26px; max-width: 40ch; color: var(--muted); }
+/* ---------- Pricing: a starting price for each home size ---------- */
+.price-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.price-grid li { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 28px 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.price-grid h3 { margin: 0; font-size: 1.1rem; }
+.price-grid p { margin: 0; }
+.price-grid small { display: block; color: var(--muted); font-size: .88rem; }
+.price-grid b { display: block; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.25; letter-spacing: -.035em; }
+.price-cta { margin: 32px 0 0; text-align: center; }
+@media (max-width: 900px) { .price-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .price-grid li { padding: 20px 18px; } }
