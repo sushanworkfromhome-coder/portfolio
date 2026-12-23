@@ -173,7 +173,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .hero-bg.dusk { background-image: url('../img/render/hero_dusk-m.webp'); }
 }
 .hero-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; }
-@media (max-width: 1400px) { .hero-ctas { padding-right: 64px; } } /* clear of the WhatsApp button */
+@media (max-width: 1400px) { .hero-content .hero-ctas { padding-right: 64px; } } /* clear of the WhatsApp button */
 .hero h1 { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-trust { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; margin: 64px 0 0; padding: 0; font-size: .9rem; font-weight: 500; color: var(--text); }
@@ -530,8 +530,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .hero-bg { background-position: 50% 70%; }
   .hero-content { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 0 20px; }
   .hero h1 { font-size: 1rem; }
-  .hero-ctas { gap: 8px; }
-  .hero-ctas .btn { padding: 0 12px; }
+  .hero-content .hero-ctas { flex-wrap: nowrap; gap: 8px; }
+  .hero-content .hero-ctas .btn { flex: 1 1 auto; padding: 0 10px; font-size: .88rem; }
   .cams { gap: 10px; }
   .tp-keys { grid-template-columns: repeat(3, 1fr); }
   .contact-list li { grid-template-columns: 90px 1fr; }
