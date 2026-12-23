@@ -16,13 +16,13 @@ assets/img/render/         Photoreal interior renders (WebP, 2 sizes each)
 assets/img/logo/           Logo files (SVG + PNG); the header/footer logo is inlined as a theme-aware symbol
 ```
 
-## Look (22 Dec 2026)
-- White space, large centred headlines, full-width pictures, one blue. `assets/css/landing.css` is shared by every page;
-  `assets/css/pages.css` adds city, service and blog layouts. Home page script: `assets/js/landing.js`.
-- Font: the system font on Apple devices, Inter (OFL licence, `assets/fonts/`) elsewhere.
-- The four switches set `data-scene` on `<html>` (`day`, `warm`, `movie`, `off`): the room photo changes and the hero turns
-  black for the evening scenes. The page always opens in `day`.
-- Home order: room and switchboard, curtains (scroll to open), product tiles, behind the switch, prices, areas, FAQ, contact.
+## Home page (redesigned 21 Dec 2026)
+- Files: `index.html`, `assets/css/landing.css` (shared look, loads after `style.css`), `assets/js/landing.js`.
+- Font: Anek Latin (Ek Type, OFL licence), served from `assets/fonts/`.
+- The four switches set `data-scene` on `<html>` (`day`, `warm`, `movie`, `off`). The scene changes the room photo and every
+  page colour. The page always opens in `day`.
+- Order: room and switchboard, one day (6:40, 9:15, 7:05, 10:50), behind the switch, prices as floor plans, areas, FAQ, contact.
+- All other pages use the same look in `day` colours: `style.css`, then `blog.css` (posts), `landing.css` and `pages.css`.
 
 ## Automatic curtains
 A 16-frame render sequence is drawn on a canvas and blended frame-to-frame as you scroll, so the motion is continuous.

@@ -1,4 +1,4 @@
-/* Home page: the switchboard changes the room photo and turns the hero dark for evening scenes. */
+/* Home page: the switchboard changes the room photo and the page colours together. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -30,6 +30,6 @@
     var off = root.getAttribute('data-scene') === 'off';
     set(off ? 'day' : 'off');
   });
-  function label() { if (gn) gn.firstElementChild.textContent = root.getAttribute('data-scene') === 'off' ? 'Good morning' : 'Goodnight'; }
+  function label() { if (gn) gn.textContent = root.getAttribute('data-scene') === 'off' ? 'Good morning' : 'Goodnight'; }
   new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-scene'] }); label();
 })();
