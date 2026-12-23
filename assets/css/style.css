@@ -158,16 +158,27 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 
 /* ---------- Hero ---------- */
 .hero { height: 100vh; height: 100svh; min-height: 460px; display: flex; flex-direction: column; padding-top: var(--header-h); }
-.hero-bg { flex: 1; min-height: 0; background-size: cover; background-position: 50% 62%; }
+.hero-slides { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1a1613; touch-action: pan-y; }
+.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: 50% 62%; opacity: 0; visibility: hidden; transition: opacity 0s 1.4s, visibility 0s 1.4s; }
+.hero-bg.on { z-index: 1; opacity: 1; visibility: visible; transition: opacity 1.4s ease, visibility 0s; }
+.hero-nav { position: absolute; z-index: 2; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; align-items: center; }
+.hero-nav[hidden] { display: none; }
+.hero-nav button { display: grid; place-items: center; width: 30px; height: 40px; color: #fff; }
+.hero-nav .dot::before { content: ''; width: 8px; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); transition: width .4s var(--ease), background-color .3s; }
+.hero-nav .dot[aria-current="true"]::before { width: 22px; background: #fff; }
+.hero-nav .play { width: 40px; }
+.hero-nav svg { width: 14px; height: 14px; fill: currentColor; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .5)); }
+.hero-nav button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .hero-bg, .hero-bg.on { transition: none; } }
 .hero-bg.day { filter: brightness(1.14); }
 .hero-bg.day { background-image: url('../img/render/hero_day-1920.webp'); }
-.hero-bg.dusk { background-image: url('../img/render/hero_dusk-1920.webp'); display: none; }
+.hero-bg.dusk { background-image: url('../img/render/hero_dusk-1920.webp'); }
 @media (min-width: 1600px), (min-width: 901px) and (min-resolution: 1.25dppx) {
   .hero-bg.day { background-image: url('../img/render/hero_day-2560.webp'); }
   .hero-bg.dusk { background-image: url('../img/render/hero_dusk-2560.webp'); }
 }
-[data-theme="dark"] .hero-bg.day { display: none; }
-[data-theme="dark"] .hero-bg.dusk { display: block; }
+/* dark mode opens on the evening picture, before the script runs */
+[data-theme="dark"] .hero-slides:not(.ready) .dusk { opacity: 1; visibility: visible; }
 @media (max-width: 900px) {
   .hero-bg.day { background-image: url('../img/render/hero_day-m.webp'); }
   .hero-bg.dusk { background-image: url('../img/render/hero_dusk-m.webp'); }

@@ -223,6 +223,52 @@
   }
   if (fp) { lockCycle(); setInterval(lockCycle, 5200); }
 
+  /* ---------- Hero slideshow: changes by itself, pauses on request, off for reduced motion ---------- */
+  (function heroSlides() {
+    var box = $('#heroSlides'), nav = $('#heroNav');
+    if (!box || !nav) return;
+    var slides = $$('.hero-bg', box), DELAY = 5000, timer = 0, visible = true, playing = !reduce, now = 0;
+    var ICON = { pause: '<path d="M3 1h3v12H3zM8 1h3v12H8z"/>', play: '<path d="M3 1l9 6-9 6z"/>' };
+    var dots = slides.map(function (s, i) {
+      var b = doc.createElement('button');
+      b.type = 'button'; b.className = 'dot'; b.setAttribute('aria-label', 'Picture ' + (i + 1) + ' of ' + slides.length);
+      b.addEventListener('click', function () { show(i); plan(); });
+      nav.appendChild(b); return b;
+    });
+    var play = doc.createElement('button');
+    play.type = 'button'; play.className = 'play'; nav.appendChild(play);
+    play.addEventListener('click', function () { playing = !playing; label(); plan(); });
+    function label() {
+      play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+      play.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true">' + ICON[playing ? 'pause' : 'play'] + '</svg>';
+    }
+    function load(s) { if (s.dataset.bg) { s.style.backgroundImage = 'url("' + s.dataset.bg + '")'; s.removeAttribute('data-bg'); } }
+    function show(i) {
+      now = (i + slides.length) % slides.length; load(slides[now]);
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === now); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === now)); });
+    }
+    function plan() {
+      clearTimeout(timer);
+      if (playing && visible && !doc.hidden) timer = setTimeout(function () { show(now + 1); plan(); }, DELAY);
+    }
+    function first() { return root.getAttribute('data-theme') === 'dark' ? 1 : 0; }
+    label(); show(first()); box.classList.add('ready'); nav.hidden = false;
+    /* fetch the other pictures only after the page has loaded */
+    function rest() { setTimeout(function () { slides.forEach(load); plan(); }, 600); }
+    if (doc.readyState === 'complete') rest(); else addEventListener('load', rest);
+    doc.addEventListener('visibilitychange', plan);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; plan(); }).observe(box);
+    if ('MutationObserver' in window) new MutationObserver(function () { show(first()); plan(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 40) { show(now + (d < 0 ? 1 : -1)); plan(); }
+    });
+  })();
+
   /* ---------- 04 Gate + arriving-home sequence (time based, plays while visible) ---------- */
   (function gate() {
     var g = $('#gateVisual'), st = $('#gateStatus'), dot = $('.gs-dot'), steps = $$('.flow li');
