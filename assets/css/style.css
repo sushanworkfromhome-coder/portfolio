@@ -238,10 +238,11 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .cur-fallback { display: none; }
 .cur-scrim { position: absolute; inset: 0 0 auto; height: 52%; pointer-events: none; background: linear-gradient(180deg, rgba(8, 9, 10, .62) 0%, rgba(8, 9, 10, .28) 45%, rgba(8, 9, 10, 0) 100%); }
 .cur-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(0, 0, 0, .35), transparent 40%); opacity: var(--shade, 0); }
-.cur-head { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 28px); color: #fff; text-shadow: 0 1px 20px rgba(0, 0, 0, .25); transition: opacity .5s var(--ease); }
+.cur-head { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 82px); color: #fff; text-shadow: 0 1px 20px rgba(0, 0, 0, .25); transition: opacity .5s var(--ease); }
 .cur-head .eyebrow { color: #fff; opacity: .85; }
 .cur-head h2 { max-width: 14ch; margin: 0; }
-.cur-status { position: absolute; left: 24px; bottom: 24px; display: inline-flex; gap: 10px; align-items: center; padding: 9px 15px; border-radius: 999px; background: rgba(15, 15, 16, .55); color: #fff; font-size: .82rem; border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* sits above the heading, well away from the card that slides up from below */
+.cur-status { position: absolute; left: max(24px, (100% - var(--container)) / 2); top: calc(var(--header-h) + 24px); display: inline-flex; gap: 10px; align-items: center; padding: 9px 15px; border-radius: 999px; background: rgba(15, 15, 16, .55); color: #fff; font-size: .82rem; border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .cur-status b { font-variant-numeric: tabular-nums; font-weight: 600; }
 .cur-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #00D1F0; box-shadow: 0 0 8px #00E1FF; }
 .cur-copy {
@@ -506,8 +507,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .tp-frame { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #1a1a1a; }
   .tp-panel { position: relative; right: auto; bottom: auto; width: auto; margin: -40px 12px 0; }
   .cur-head h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
-  .cur-status { left: 16px; top: calc(var(--header-h) + 14px); bottom: auto; }
-  .cur-head { top: calc(var(--header-h) + 60px); }
+  .cur-status { left: 16px; top: calc(var(--header-h) + 14px); }
+  .cur-head { top: calc(var(--header-h) + 68px); }
 }
 @media (min-width: 901px) {
   .tp-frame { position: absolute; inset: 0; }
@@ -530,6 +531,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .tp-keys { grid-template-columns: repeat(3, 1fr); }
   .contact-list li { grid-template-columns: 90px 1fr; }
   .cur-scene { height: 230vh; }
+  .cur-copy .row { justify-content: flex-start; padding-right: 44px; } /* clear of the WhatsApp button */
   .wa-fab { width: 50px; height: 50px; }
   .wa-fab svg { width: 25px; height: 25px; }
   .wa { right: 14px; bottom: 14px; }

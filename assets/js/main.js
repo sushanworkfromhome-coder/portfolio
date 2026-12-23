@@ -124,7 +124,7 @@
 
   /* ---------- 02 Curtains: scroll-driven image sequence ---------- */
   (function curtains() {
-    var scene = $('#curtains'), canvas = $('#curCanvas'), copy = $('#curCopy'), head = $('#curHead'), pct = $('#curPct'), shade = $('#curShade');
+    var scene = $('#curtains'), canvas = $('#curCanvas'), copy = $('#curCopy'), head = $('#curHead'), pct = $('#curPct'), shade = $('#curShade'), status = $('#curStatus');
     if (!scene || reduce || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     var N = 16, frames = [], loaded = 0, started = false;
@@ -180,6 +180,8 @@
         el.style.opacity = kj; el.style.transform = 'translateY(' + ((1 - kj) * 22) + 'px)';
       });
       head.style.opacity = 1 - ease(clamp((p - 0.35) / 0.2));
+      // the label leaves once it has shown 100%, before the card is in place
+      if (status) status.style.opacity = 1 - ease(clamp((p - 0.6) / 0.12));
       shade.style.setProperty('--shade', k.toFixed(3));
     }
     function progress() {
