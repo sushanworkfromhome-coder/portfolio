@@ -242,24 +242,33 @@
       play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
       play.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true">' + ICON[playing ? 'pause' : 'play'] + '</svg>';
     }
-    function load(s) { if (s.dataset.bg) { s.style.backgroundImage = 'url("' + s.dataset.bg + '")'; s.removeAttribute('data-bg'); } }
+    function load(s) {
+      $$('source, img', s).forEach(function (e) {
+        ['srcset', 'src'].forEach(function (n) { if (e.dataset[n]) { e.setAttribute(n, e.dataset[n]); e.removeAttribute('data-' + n); } });
+      });
+    }
     function show(i) {
       now = (i + slides.length) % slides.length; load(slides[now]);
       slides.forEach(function (s, k) { s.classList.toggle('on', k === now); });
       dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === now)); });
     }
+    /* move on to the next picture that has really loaded */
+    function next() {
+      for (var k = 1; k < slides.length; k++) {
+        var im = $('img', slides[(now + k) % slides.length]);
+        if (im.complete && im.naturalWidth) { show(now + k); return; }
+      }
+    }
     function plan() {
       clearTimeout(timer);
-      if (playing && visible && !doc.hidden) timer = setTimeout(function () { show(now + 1); plan(); }, DELAY);
+      if (playing && visible && !doc.hidden) timer = setTimeout(function () { next(); plan(); }, DELAY);
     }
-    function first() { return root.getAttribute('data-theme') === 'dark' ? 1 : 0; }
-    label(); show(first()); box.classList.add('ready'); nav.hidden = false;
+    label(); show(0); nav.hidden = false;
     /* fetch the other pictures only after the page has loaded */
     function rest() { setTimeout(function () { slides.forEach(load); plan(); }, 600); }
     if (doc.readyState === 'complete') rest(); else addEventListener('load', rest);
     doc.addEventListener('visibilitychange', plan);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; plan(); }).observe(box);
-    if ('MutationObserver' in window) new MutationObserver(function () { show(first()); plan(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     var x0 = null;
     box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener('touchend', function (e) {
