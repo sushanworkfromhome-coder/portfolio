@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en-IN" data-theme="light" data-scene="day" class="no-js landing inner">
+<html lang="en-IN" data-theme="light" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-  /* Runs before paint: mark JS as available and respect reduced motion. */
+  /* Light mode by default; remember the visitor's choice. Runs before paint (no flash). */
   (function (d) {
+    var t = 'light';
+    try { if (localStorage.getItem('ess-theme') === 'dark') t = 'dark'; } catch (e) {}
+    d.setAttribute('data-theme', t);
     d.className = d.className.replace('no-js', 'js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' no-motion';
   })(document.documentElement);
@@ -13,6 +16,8 @@
 <title>Blog: Smart Home Guides for Delhi NCR — Edge Smart Space</title>
 <meta name="description" content="Practical smart home guides for Delhi NCR homes: costs, smart switches, locks, cameras, curtains and what works in Noida, Gurgaon, Delhi, Ghaziabad and Faridabad flats.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://edgesmartspace.com/blog/">
 <meta name="geo.region" content="IN-DL">
 <meta name="geo.placename" content="Delhi NCR">
@@ -34,11 +39,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/anek-latin.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=20261223a">
-<link rel="stylesheet" href="../assets/css/blog.css?v=20261223a">
-<link rel="stylesheet" href="../assets/css/landing.css?v=20261223a">
-<link rel="stylesheet" href="../assets/css/pages.css?v=20261223a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/style.css?v=20261223f">
+<link rel="stylesheet" href="../assets/css/blog.css?v=20261223f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://edgesmartspace.com/blog/#blog","name":"Edge Smart Space Blog","url":"https://edgesmartspace.com/blog/","description":"Practical smart home guides for Delhi NCR homes: costs, smart switches, locks, cameras, curtains and what works in Noida, Gurgaon, Delhi, Ghaziabad and Faridabad flats.","inLanguage":"en-IN","publisher":{"@type":"Organization","@id":"https://edgesmartspace.com/#business","name":"Edge Smart Space","url":"https://edgesmartspace.com/","logo":{"@type":"ImageObject","url":"https://edgesmartspace.com/assets/img/logo/logo-stacked@2x.png"}},"blogPost":[{"@type":"BlogPosting","headline":"Neutral wire explained: does your switchboard support smart switches?","url":"https://edgesmartspace.com/blog/neutral-wire-smart-switch/","datePublished":"2026-12-21"},{"@type":"BlogPosting","headline":"Home automation in Greater Noida West: a guide for every kind of society","url":"https://edgesmartspace.com/blog/home-automation-greater-noida-west/","datePublished":"2026-12-18"},{"@type":"BlogPosting","headline":"Best smart door lock for an Indian flat: wooden vs metal doors","url":"https://edgesmartspace.com/blog/best-smart-door-lock-flat-india/","datePublished":"2026-12-16"},{"@type":"BlogPosting","headline":"How to make your split AC smart without replacing it","url":"https://edgesmartspace.com/blog/smart-ac-control-split-ac/","datePublished":"2026-12-14"},{"@type":"BlogPosting","headline":"Will my RWA allow home automation? Society rules in Noida and Gurgaon","url":"https://edgesmartspace.com/blog/rwa-permission-home-automation/","datePublished":"2026-12-11"},{"@type":"BlogPosting","headline":"Smart geyser scheduling for Delhi winters: hot water on time, never left on all day","url":"https://edgesmartspace.com/blog/smart-geyser-scheduling-delhi-winter/","datePublished":"2026-12-09"},{"@type":"BlogPosting","headline":"Smart home for a rented flat: what tenants can automate (and take with them)","url":"https://edgesmartspace.com/blog/smart-home-rented-flat/","datePublished":"2026-12-07"},{"@type":"BlogPosting","headline":"Home automation cost in Delhi NCR: 1, 2 and 3 BHK prices (2026)","url":"https://edgesmartspace.com/blog/home-automation-cost-delhi-ncr/","datePublished":"2026-12-04"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://edgesmartspace.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://edgesmartspace.com/blog/"}]}]}</script>
 </head>
 <body class="subpage">
@@ -62,6 +68,11 @@
       </div>
     </nav>
     <div class="nav-actions">
+      <button class="theme-switch" id="themeSwitch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span class="knob" aria-hidden="true"></span>
+      </button>
       <a href="../#contact" class="btn btn-primary btn-sm nav-cta">Book Consultation</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     </div>
@@ -69,55 +80,55 @@
 </header>
 <main id="main">
 <section class="section prose-section">
-  <div class="container prose post">
+  <div class="container prose post blog-index">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
     <h1>Smart home guides for Delhi NCR</h1>
     <p class="lead">Straight answers on cost, wiring, security and what actually works in Delhi NCR flats and houses, from the team that installs them.</p>
     <ul class="post-list">
-      <li><a class="post-card has-thumb" href="neutral-wire-smart-switch/">
-        <img src="https://images.unsplash.com/photo-1612203264166-e00118d63b94?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="neutral-wire-smart-switch/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1763718324622-e14a3f09560e?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-21">21 December 2026</time> · 7 min read</p>
         <h2>Neutral wire explained: does your switchboard support smart switches?</h2>
         <p>Why smart switches need a neutral wire, how to tell from outside whether your board has one, and five safe options if it doesn’t.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="home-automation-greater-noida-west/">
-        <img src="https://images.unsplash.com/photo-1688978022482-00702c9eb83c?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="home-automation-greater-noida-west/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1688978022482-00702c9eb83c?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-18">18 December 2026</time> · 7 min read</p>
         <h2>Home automation in Greater Noida West: a guide for every kind of society</h2>
         <p>Who to ask when your society is run by an AOA or still by the builder, what to check about power backup and Wi-Fi in a tower, and what each plan costs.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="best-smart-door-lock-flat-india/">
-        <img src="https://images.unsplash.com/photo-1654444794315-dfa67a3a21a1?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="best-smart-door-lock-flat-india/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1654444794315-dfa67a3a21a1?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-16">16 December 2026</time> · 7 min read</p>
         <h2>Best smart door lock for an Indian flat: wooden vs metal doors</h2>
         <p>How to check whether a smart lock fits your wooden or metal main door, the jaali-door gap most people miss, and the features that stop you being locked out.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="smart-ac-control-split-ac/">
-        <img src="https://images.unsplash.com/photo-1762341123870-d706f257a12e?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="smart-ac-control-split-ac/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1762341123870-d706f257a12e?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-14">14 December 2026</time> · 7 min read</p>
         <h2>How to make your split AC smart without replacing it</h2>
         <p>How a smart IR blaster puts the split AC you already have on Alexa, Google Home and schedules, what it can’t do, and how to check your AC will work.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="rwa-permission-home-automation/">
-        <img src="https://images.unsplash.com/photo-1549499090-c9203d2b20ad?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="rwa-permission-home-automation/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1549499090-c9203d2b20ad?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-11">11 December 2026</time> · 8 min read</p>
         <h2>Will my RWA allow home automation? Society rules in Noida and Gurgaon</h2>
         <p>What UP and Haryana apartment law and your society’s bye-laws say about smart switches, locks and cameras, what needs a written OK, and how to ask your RWA.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="smart-geyser-scheduling-delhi-winter/">
-        <img src="https://images.unsplash.com/photo-1727670404439-1a9215f131ca?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="smart-geyser-scheduling-delhi-winter/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1671437309423-9873da132f4d?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-09">9 December 2026</time> · 7 min read</p>
         <h2>Smart geyser scheduling for Delhi winters: hot water on time, never left on all day</h2>
         <p>How a smart geyser switch and timer works with Alexa or Google Home, how early to switch it on in a Delhi winter, and the safety checks to do first.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="smart-home-rented-flat/">
-        <img src="https://images.unsplash.com/photo-1519558260268-cde7e03a0152?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="smart-home-rented-flat/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1519558260268-cde7e03a0152?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-07">7 December 2026</time> · 7 min read</p>
         <h2>Smart home for a rented flat: what tenants can automate (and take with them)</h2>
         <p>How tenants in Noida, Gurgaon and across Delhi NCR can automate a rented flat, what to ask the landlord, and what moves with you when you leave.</p></div>
       </a></li>
-      <li><a class="post-card has-thumb" href="home-automation-cost-delhi-ncr/">
-        <img src="https://images.unsplash.com/photo-1719887741662-f641ec603471?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true">
+      <li><a class="post-card" href="home-automation-cost-delhi-ncr/">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1719887741662-f641ec603471?fm=jpg&q=70&w=600&auto=format&fit=crop&crop=entropy&ar=16:9" width="600" height="338" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></span>
         <div><p class="post-meta"><time datetime="2026-12-04">4 December 2026</time> · 8 min read</p>
         <h2>Home automation cost in Delhi NCR: 1, 2 and 3 BHK prices (2026)</h2>
         <p>What a smart home costs for a 1, 2 or 3 BHK in Delhi, Noida, Gurgaon, Ghaziabad and Faridabad, what each plan includes, and the hidden costs to ask any installer about.</p></div>
@@ -186,6 +197,6 @@
   </button>
 </div>
 
-<script src="../assets/js/main.js?v=20261223a" defer></script>
+<script src="../assets/js/main.js?v=20261223f" defer></script>
 </body>
 </html>
