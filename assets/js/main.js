@@ -124,7 +124,7 @@
 
   /* ---------- 02 Curtains: scroll-driven image sequence ---------- */
   (function curtains() {
-    var scene = $('#curtains'), canvas = $('#curCanvas'), copy = $('#curCopy'), head = $('#curHead'), pct = $('#curPct'), shade = $('#curShade');
+    var scene = $('#curtains'), canvas = $('#curCanvas'), copy = $('#curCopy'), head = $('#curHead'), pct = $('#curPct'), shade = $('#curShade'), status = $('#curStatus');
     if (!scene || reduce || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     var N = 16, frames = [], loaded = 0, started = false;
@@ -180,6 +180,8 @@
         el.style.opacity = kj; el.style.transform = 'translateY(' + ((1 - kj) * 22) + 'px)';
       });
       head.style.opacity = 1 - ease(clamp((p - 0.35) / 0.2));
+      // the label leaves once it has shown 100%, before the card is in place
+      if (status) status.style.opacity = 1 - ease(clamp((p - 0.6) / 0.12));
       shade.style.setProperty('--shade', k.toFixed(3));
     }
     function progress() {
@@ -223,6 +225,61 @@
   }
   if (fp) { lockCycle(); setInterval(lockCycle, 5200); }
 
+  /* ---------- Hero slideshow: changes by itself, pauses on request, off for reduced motion ---------- */
+  (function heroSlides() {
+    var box = $('#heroSlides'), nav = $('#heroNav');
+    if (!box || !nav) return;
+    var slides = $$('.hero-bg', box), DELAY = 5000, timer = 0, visible = true, playing = !reduce, now = 0;
+    var ICON = { pause: '<path d="M3 1h3v12H3zM8 1h3v12H8z"/>', play: '<path d="M3 1l9 6-9 6z"/>' };
+    var dots = slides.map(function (s, i) {
+      var b = doc.createElement('button');
+      b.type = 'button'; b.className = 'dot'; b.setAttribute('aria-label', 'Picture ' + (i + 1) + ' of ' + slides.length);
+      b.addEventListener('click', function () { show(i); plan(); });
+      nav.appendChild(b); return b;
+    });
+    var play = doc.createElement('button');
+    play.type = 'button'; play.className = 'play'; nav.appendChild(play);
+    play.addEventListener('click', function () { playing = !playing; label(); plan(); });
+    function label() {
+      play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+      play.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true">' + ICON[playing ? 'pause' : 'play'] + '</svg>';
+    }
+    function load(s) {
+      $$('source, img', s).forEach(function (e) {
+        ['srcset', 'src'].forEach(function (n) { if (e.dataset[n]) { e.setAttribute(n, e.dataset[n]); e.removeAttribute('data-' + n); } });
+      });
+    }
+    function show(i) {
+      now = (i + slides.length) % slides.length; load(slides[now]);
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === now); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === now)); });
+    }
+    /* move on to the next picture that has really loaded */
+    function next() {
+      for (var k = 1; k < slides.length; k++) {
+        var im = $('img', slides[(now + k) % slides.length]);
+        if (im.complete && im.naturalWidth) { show(now + k); return; }
+      }
+    }
+    function plan() {
+      clearTimeout(timer);
+      if (playing && visible && !doc.hidden) timer = setTimeout(function () { next(); plan(); }, DELAY);
+    }
+    label(); show(0); nav.hidden = false;
+    /* fetch the other pictures only after the page has loaded */
+    function rest() { setTimeout(function () { slides.forEach(load); plan(); }, 600); }
+    if (doc.readyState === 'complete') rest(); else addEventListener('load', rest);
+    doc.addEventListener('visibilitychange', plan);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; plan(); }).observe(box);
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 40) { show(now + (d < 0 ? 1 : -1)); plan(); }
+    });
+  })();
+
   /* ---------- 04 Gate + arriving-home sequence (time based, plays while visible) ---------- */
   (function gate() {
     var g = $('#gateVisual'), st = $('#gateStatus'), dot = $('.gs-dot'), steps = $$('.flow li');
@@ -244,7 +301,7 @@
     var timers = [], running = false;
     function run() { stop(); running = true; script.forEach(function (s) { timers.push(setTimeout(function () { s[1] ? s[1]() : run(); }, s[0])); }); }
     function stop() { timers.forEach(clearTimeout); timers = []; running = false; }
-    var watched = [g.closest('.card') || g, $('.flow-card')], vis = [false, false];
+    var watched = [g.closest('.card'), $('.flow-card')], vis = [false, false];
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (en) {
         en.forEach(function (e) { vis[watched.indexOf(e.target)] = e.isIntersecting; });
