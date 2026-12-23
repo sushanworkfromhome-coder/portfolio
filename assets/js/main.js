@@ -244,7 +244,7 @@
     var timers = [], running = false;
     function run() { stop(); running = true; script.forEach(function (s) { timers.push(setTimeout(function () { s[1] ? s[1]() : run(); }, s[0])); }); }
     function stop() { timers.forEach(clearTimeout); timers = []; running = false; }
-    var watched = [g.closest('.card') || g, $('.flow-card')], vis = [false, false];
+    var watched = [g.closest('.card'), $('.flow-card')], vis = [false, false];
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (en) {
         en.forEach(function (e) { vis[watched.indexOf(e.target)] = e.isIntersecting; });
