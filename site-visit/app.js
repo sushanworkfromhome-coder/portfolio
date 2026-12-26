@@ -3,7 +3,7 @@
 'use strict';
 var D = window.ESS, CAT = {}, GROUPS = [];
 D.cat.forEach(function (c) { CAT[c.id] = c; if (GROUPS.indexOf(c.g) < 0) GROUPS.push(c.g); });
-var RATE = 0.08, MIN = 2500, KEY = 'ess-visits-v1', CUR = 'ess-visit-current';
+var GST = 0.18, KEY = 'ess-visits-v1', CUR = 'ess-visit-current';
 var $ = function (id) { return document.getElementById(id); };
 var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -38,11 +38,11 @@ var TYPES = {
   entry: ['Entrance', ['g4', 'door', 'lockv', 'vdo', 'vdm']],
   study: ['Study', ['g6f', 'ir', 'cur']],
   theatre: ['Home theatre', ['g8', 'dim2', 'ir', 'cur', 'strip', 'stripc']],
-  terrace: ['Terrace', ['m4', 'strip', 'stripc', 'psu', 'cam']],
+  terrace: ['Terrace', ['m4', 'strip', 'stripc', 'psu']],
   balcony: ['Balcony', ['m2', 'cur']],
   stair: ['Staircase or lobby', ['stair', 'mot', 'g4']],
   utility: ['Utility', ['m2', 'leak', 'm1']],
-  outside: ['Gate and outside', ['gate', 'cam', 'lkr2', 'm2']],
+  outside: ['Gate and outside', ['gate', 'lkr2', 'm2']],
   other: ['Other room', ['g4', 'm4']]
 };
 
@@ -102,9 +102,8 @@ function totals() {
     if (CAT[it.id].open && !(+it.price)) open++;
     var k = cost(it); if (k == null) unknown++; else cst += k * it.q;
   }); }); });
-  var base = S.tpl && D.plans[S.tpl.b] && D.plans[S.tpl.b][S.tpl.p];
-  var inst = !dev ? 0 : base ? Math.max(MIN, dev === base.hw ? base.inst : Math.round((base.inst + RATE * (dev - base.hw)) / 10) * 10) : Math.max(MIN, Math.round(dev * RATE / 100) * 100);
-  return { dev: dev, inst: inst, total: dev + inst, cost: cst, unknown: unknown, n: n, open: open };
+  var gst = Math.round(dev * GST);
+  return { sub: dev, gst: gst, total: dev + gst, cost: cst, unknown: unknown, n: n, open: open };
 }
 
 /* ---------- save ---------- */
@@ -202,15 +201,15 @@ try { if (localStorage.getItem('ess-pic-min') && mob.matches) setTimeout(functio
 
 /* ---------- render: totals ---------- */
 function totUI() {
-  var t = totals(), m = t.total - t.cost;
-  var rows = '<p><span>Devices (' + t.n + ')</span><span>' + inr(t.dev) + '</span></p><p><span>Installation and setup</span><span>' + inr(t.inst) + '</span></p><p class="big"><span>Total</span><span>' + inr(t.total) + '</span></p>';
-  if (COST) rows += '<p class="int"><span>Your device cost</span><span>' + inr(t.cost) + '</span></p><p class="int"><span>Left after device cost</span><span>' + inr(m) + (t.total ? ' (' + Math.round(m / t.total * 100) + '%)' : '') + '</span></p>' + (t.unknown ? '<p class="int"><span>' + t.unknown + ' item' + (t.unknown > 1 ? 's have' : ' has') + ' no cost entered</span><span></span></p>' : '');
+  var t = totals(), m = t.sub - t.cost;
+  var rows = '<p><span>Devices (' + t.n + ')</span><span>' + inr(t.sub) + '</span></p><p><span>GST (18%)</span><span>' + inr(t.gst) + '</span></p><p class="big"><span>Total</span><span>' + inr(t.total) + '</span></p>';
+  if (COST) rows += '<p class="int"><span>Your device cost</span><span>' + inr(t.cost) + '</span></p><p class="int"><span>Left after device cost, before GST</span><span>' + inr(m) + (t.sub ? ' (' + Math.round(m / t.sub * 100) + '%)' : '') + '</span></p>' + (t.unknown ? '<p class="int"><span>' + t.unknown + ' item' + (t.unknown > 1 ? 's have' : ' has') + ' no cost entered</span><span></span></p>' : '');
   if (t.open) rows += '<p style="color:var(--bad)"><span>' + t.open + ' item' + (t.open > 1 ? 's need' : ' needs') + ' a price</span><span></span></p>';
   $('rows').innerHTML = rows;
   $('bTot').textContent = inr(t.total);
   var sub = $('bSub');
   sub.className = COST ? 'int' : '';
-  sub.textContent = !t.n ? 'No devices yet' : COST ? 'Left after device cost ' + inr(m) + (t.total ? ' (' + Math.round(m / t.total * 100) + '%)' : '') : t.n + ' devices, installation included';
+  sub.textContent = !t.n ? 'No devices yet' : COST ? 'Left after device cost ' + inr(m) + (t.sub ? ' (' + Math.round(m / t.sub * 100) + '%)' : '') : t.n + ' devices, GST included';
   $('pdfInt').hidden = !COST;
 }
 function all() { floorsUI(); picUI(); totUI(); }
@@ -276,7 +275,7 @@ function pickUI() {
   var words = $('pkQ').value.toLowerCase().split(/\s+/).filter(Boolean), g = $('pkG').value, h = '';
   GROUPS.forEach(function (gr) {
     if (g && g !== gr) return;
-    var hit = D.cat.filter(function (c) { if (c.g !== gr) return false; var t = (c.n + ' ' + c.g + (COST && COST[c.id] ? ' ' + COST[c.id].m : '')).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
+    var hit = D.cat.filter(function (c) { if (c.g !== gr || c.id === 'cam') return false; /* cameras are no longer offered; old saved quotes still open */ var t = (c.n + ' ' + c.g + (COST && COST[c.id] ? ' ' + COST[c.id].m : '')).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
     if (hit.length) h += '<h3>' + esc(gr) + '</h3>' + hit.map(function (c) { return '<button type="button" data-id="' + c.id + '"><span>' + esc(c.n) + '</span><b>' + (c.open ? 'On site' : inr(c.p) + (c.u ? ' per ' + c.u : '')) + '</b></button>'; }).join('');
   });
   $('pkList').innerHTML = h || '<p class="mut">Nothing found. Try a shorter word, or use “Other item”.</p>';
@@ -398,14 +397,14 @@ function makePDF(internal) {
     y += 3;
   });
   /* totals */
-  var tl = [['Devices', inr(t.dev)], ['Installation and setup', inr(t.inst)]];
-  if (internal) tl.push(['Your device cost', inr(t.cost)], ['Left after device cost', inr(t.total - t.cost) + (t.total ? '  (' + Math.round((t.total - t.cost) / t.total * 100) + '%)' : '')]);
+  var tl = [['Subtotal', inr(t.sub)], ['GST (18%)', inr(t.gst)]];
+  if (internal) tl.push(['Your device cost', inr(t.cost)], ['Left before GST', inr(t.sub - t.cost) + (t.sub ? '  (' + Math.round((t.sub - t.cost) / t.sub * 100) + '%)' : '')]);
   need(16 + tl.length * 7);
   doc.setFontSize(10.5); tl.forEach(function (r, i) { doc.setFont('Fira', i > 1 ? 'bold' : 'normal'); if (i > 1) doc.setTextColor(0, 117, 158); doc.text(r[0], R - 80, y, { align: 'left' }); doc.text(r[1], R, y, { align: 'right' }); doc.setTextColor.apply(doc, ink); y += 6.5; if (i === 1) { doc.setFont('Fira', 'bold'); doc.setFontSize(14); doc.setDrawColor.apply(doc, ink); doc.line(R - 80, y - 3, R, y - 3); y += 2.5; doc.text('Total', R - 80, y); doc.text(inr(t.total), R, y, { align: 'right' }); y += 9; doc.setFontSize(10.5); } });
   if (internal && t.unknown) { doc.setFont('Fira', 'normal'); doc.setFontSize(9); doc.setTextColor(180, 35, 24); doc.text(t.unknown + ' item(s) have no cost entered, so the margin is higher than real.', R, y, { align: 'right' }); doc.setTextColor.apply(doc, ink); y += 6; }
   /* notes */
   var notes = internal ? ['Costs are small-order supplier prices plus 18% GST. Delivery, travel and labour are not included in the cost.', 'Supplier lists: switches and panels 20 Oct 2026; modules, locks, curtains and Wi-Fi touch switches 1 Jun 2026.', 'Wi-Fi touch switch costs are estimated: the supplier list shows only the price for more than 20 pieces.']
-    : ['The total includes installation, app setup and scenes. Nothing extra to pay.', 'Smart switches need a neutral wire at each switchboard. Rewiring, carpentry and painting are not included.', 'Curtain prices use your own curtain fabric, for a window up to 10 ft. Extra track is charged per foot.', 'Prices are valid for 30 days from the date of this quotation.'];
+    : ['The total includes 18% GST. App setup and scenes are included.', 'Smart switches need a neutral wire at each switchboard. Rewiring, carpentry and painting are not included.', 'Curtain prices use your own curtain fabric, for a window up to 10 ft. Extra track is charged per foot.', 'Prices are valid for 30 days from the date of this quotation.'];
   if (!internal && C.note) notes.unshift(C.note);
   doc.setFont('Fira', 'normal'); doc.setFontSize(9); var nl = []; notes.forEach(function (n) { nl = nl.concat(doc.splitTextToSize('•  ' + n, R - L)); });
   need(8 + nl.length * 4.4); y += 2; doc.setFont('Fira', 'bold'); doc.setFontSize(10); doc.text(internal ? 'Notes' : 'Terms', L, y); y += 5; doc.setFont('Fira', 'normal'); doc.setFontSize(9); doc.setTextColor.apply(doc, mut); doc.text(nl, L, y); doc.setTextColor.apply(doc, ink);
@@ -429,8 +428,8 @@ $('pdfCust').addEventListener('click', function () { deliver(false); });
 $('pdfInt').addEventListener('click', function () { if (COST) deliver(true); });
 function tplName() { return S.tpl ? (S.tpl.ph ? 'Penthouse or villa (4 BHK) ' : S.tpl.b + ' BHK ') + S.tpl.p + ' plan' : ''; }
 function tplUI() {
-  var t = S.tpl, base = t && D.plans[t.b][t.p];
-  $('tplNow').textContent = t ? 'This quote is based on ' + tplName() + (t.ph ? '' : ' (' + inr(base.total) + ')') + '. Changes add or remove device prices, and installation moves by 8% of the change.' : 'Fill the rooms from a plan, then add or remove devices room by room.';
+  var t = S.tpl;
+  $('tplNow').textContent = t ? 'This quote is based on ' + tplName() + '. Add or remove devices room by room.' : 'Fill the rooms from a plan, then add or remove devices room by room.';
   if (t) { $('tSize').value = t.ph ? 'ph' : String(t.b); $('tPlan').value = t.p; }
 }
 $('tFill').addEventListener('click', function () {
