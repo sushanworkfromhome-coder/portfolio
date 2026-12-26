@@ -284,8 +284,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .lock-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
 .lock-state i.ok { background: var(--ok); }
 .lock-meta { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
-.lock-photo { margin: 0; }
-.lock-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.lock-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lock-pic { position: relative; margin: 0; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 16 / 10; background: #111; }
+.lock-pic img { width: 100%; height: 100%; object-fit: cover; }
+.lock-pic figcaption { position: absolute; inset: 0 0 auto; padding: 9px 11px; color: #fff; font: 600 .66rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; background: linear-gradient(rgba(0, 0, 0, .55), transparent); }
 @keyframes blink { 50% { opacity: .3 } }
 
 /* ---------- 04 Automation & gate ---------- */
@@ -520,6 +522,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .hero h1 { font-size: 1rem; }
   .hero-content .hero-ctas { flex-wrap: nowrap; gap: 8px; }
   .hero-content .hero-ctas .btn { flex: 1 1 auto; padding: 0 10px; font-size: .88rem; }
+  .lock-pics { gap: 10px; }
   .tp-keys { grid-template-columns: repeat(3, 1fr); }
   .contact-list li { grid-template-columns: 90px 1fr; }
   .cur-scene { height: 230vh; }
