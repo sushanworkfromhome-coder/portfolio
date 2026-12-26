@@ -41,7 +41,7 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
 - Domain: `https://edgesmartspace.com` (no www) in canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and `CNAME`
 - Office address: F209/15B, Shaheen Bagh, Jamia Nagar, Okhla, New Delhi 110025 — in the footer, the contact section and the
   JSON-LD `address` of every page (it must match your Google Business Profile exactly)
-- Price: the site shows one starting price (₹19,999), with no prices by home size. It appears in the pricing section, FAQs, meta
+- Price: the site shows one starting price (₹19,999 + GST), with no prices by home size. Every price is written "+ GST"; add-on prices must match the staff tool. It appears in the pricing section, FAQs, meta
   descriptions, JSON-LD and blog posts. Device prices for quotes are in the staff tool (`site-visit/data.js`).
 
 ## Removed pages
