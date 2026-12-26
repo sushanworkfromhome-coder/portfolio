@@ -207,15 +207,13 @@
   })();
 
   /* ---------- Clocks ---------- */
-  var tpClock = $('#tpClock'), camClocks = $$('.cam-clock');
+  var tpClock = $('#tpClock');
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
     var d = new Date();
     if (tpClock) tpClock.textContent = two(d.getHours()) + ':' + two(d.getMinutes());
-    var s = two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
-    camClocks.forEach(function (c) { c.textContent = s; });
   }
-  if (tpClock || camClocks.length) { tick(); setInterval(tick, 1000); }
+  if (tpClock) { tick(); setInterval(tick, 1000); }
 
   /* ---------- 03 Lock cycle ---------- */
   var fp = $('#fp'), lockText = $('#lockText'), lockDot = $('#lockDot');
