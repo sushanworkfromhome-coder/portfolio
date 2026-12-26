@@ -284,15 +284,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .lock-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
 .lock-state i.ok { background: var(--ok); }
 .lock-meta { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
-.cams { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.cam { position: relative; margin: 0; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 16 / 10; background: #111; }
-.cam img { width: 100%; height: 100%; object-fit: cover; }
-.cam.ir img { filter: grayscale(1) contrast(1.15) brightness(1.9); }
-.cam.night img { filter: grayscale(.4) brightness(1.4) contrast(1.05); }
-.cam::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px); pointer-events: none; }
-.cam figcaption { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 9px 11px; color: #fff; font: 600 .66rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; background: linear-gradient(rgba(0, 0, 0, .55), transparent); }
-.cam figcaption time { margin-left: auto; opacity: .85; font-weight: 500; }
-.rec { width: 7px; height: 7px; border-radius: 50%; background: #FF3B30; animation: blink 1.2s infinite; }
+.lock-photo { margin: 0; }
+.lock-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 @keyframes blink { 50% { opacity: .3 } }
 
 /* ---------- 04 Automation & gate ---------- */
@@ -527,7 +520,6 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .hero h1 { font-size: 1rem; }
   .hero-content .hero-ctas { flex-wrap: nowrap; gap: 8px; }
   .hero-content .hero-ctas .btn { flex: 1 1 auto; padding: 0 10px; font-size: .88rem; }
-  .cams { gap: 10px; }
   .tp-keys { grid-template-columns: repeat(3, 1fr); }
   .contact-list li { grid-template-columns: 90px 1fr; }
   .cur-scene { height: 230vh; }

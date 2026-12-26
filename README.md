@@ -17,7 +17,7 @@ assets/img/logo/           Logo files (SVG + PNG); the header/footer logo is inl
 ```
 
 ## Section order
-Hero → 01 Touch Panels → 02 Automatic Curtains → 03 Locks & CCTV → 04 Sensors & Gates → Solutions → Pricing → Contact → Footer
+Hero → 01 Touch Panels → 02 Automatic Curtains → 03 Door locks → 04 Sensors & Gates → Solutions → Pricing → Contact → Footer
 
 ## Light / dark mode
 - Loads in **light mode** by default. The sun/moon switch in the header changes theme; the choice is remembered per browser.
@@ -43,6 +43,9 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
   JSON-LD `address` of every page (it must match your Google Business Profile exactly)
 - Price: the site shows one starting price (₹19,999), with no prices by home size. It appears in the pricing section, FAQs, meta
   descriptions, JSON-LD and blog posts. Device prices for quotes are in the staff tool (`site-visit/data.js`).
+
+## Removed pages
+- CCTV is not offered (26 Dec 2026). `smart-door-locks-cctv/` redirects to `smart-door-locks/`, and `blog/cctv-without-monthly-fees/` redirects to the blog.
 
 ## Staff tool
 - `smart-home-price-calculator/` was removed on 21 Dec 2026; the folder only redirects old links to the pricing section.
