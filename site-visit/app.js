@@ -38,11 +38,11 @@ var TYPES = {
   entry: ['Entrance', ['g4', 'door', 'lockv', 'vdo', 'vdm']],
   study: ['Study', ['g6f', 'ir', 'cur']],
   theatre: ['Home theatre', ['g8', 'dim2', 'ir', 'cur', 'strip', 'stripc']],
-  terrace: ['Terrace', ['m4', 'strip', 'stripc', 'psu', 'cam']],
+  terrace: ['Terrace', ['m4', 'strip', 'stripc', 'psu']],
   balcony: ['Balcony', ['m2', 'cur']],
   stair: ['Staircase or lobby', ['stair', 'mot', 'g4']],
   utility: ['Utility', ['m2', 'leak', 'm1']],
-  outside: ['Gate and outside', ['gate', 'cam', 'lkr2', 'm2']],
+  outside: ['Gate and outside', ['gate', 'lkr2', 'm2']],
   other: ['Other room', ['g4', 'm4']]
 };
 
@@ -275,7 +275,7 @@ function pickUI() {
   var words = $('pkQ').value.toLowerCase().split(/\s+/).filter(Boolean), g = $('pkG').value, h = '';
   GROUPS.forEach(function (gr) {
     if (g && g !== gr) return;
-    var hit = D.cat.filter(function (c) { if (c.g !== gr) return false; var t = (c.n + ' ' + c.g + (COST && COST[c.id] ? ' ' + COST[c.id].m : '')).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
+    var hit = D.cat.filter(function (c) { if (c.g !== gr || c.id === 'cam') return false; /* cameras are no longer offered; old saved quotes still open */ var t = (c.n + ' ' + c.g + (COST && COST[c.id] ? ' ' + COST[c.id].m : '')).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
     if (hit.length) h += '<h3>' + esc(gr) + '</h3>' + hit.map(function (c) { return '<button type="button" data-id="' + c.id + '"><span>' + esc(c.n) + '</span><b>' + (c.open ? 'On site' : inr(c.p) + (c.u ? ' per ' + c.u : '')) + '</b></button>'; }).join('');
   });
   $('pkList').innerHTML = h || '<p class="mut">Nothing found. Try a shorter word, or use “Other item”.</p>';
