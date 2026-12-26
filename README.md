@@ -41,9 +41,8 @@ Connected to Web3Forms: submissions are emailed to edgesmartspace@gmail.com (acc
 - Domain: `https://edgesmartspace.com` (no www) in canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and `CNAME`
 - Office address: F209/15B, Shaheen Bagh, Jamia Nagar, Okhla, New Delhi 110025 — in the footer, the contact section and the
   JSON-LD `address` of every page (it must match your Google Business Profile exactly)
-- Prices: the site shows a starting price for 1 BHK, 2 BHK, 3 BHK and penthouse / 4 BHK+. They appear in the pricing section of the home,
-  city and service pages, some FAQs and the JSON-LD; meta descriptions show the lowest price. The full plan prices are in the blog posts, mainly
-  `blog/home-automation-cost-delhi-ncr/` and the staff tool (`site-visit/data.js`).
+- Price: the site shows one starting price (₹19,999), with no prices by home size. It appears in the pricing section, FAQs, meta
+  descriptions, JSON-LD and blog posts. Device prices for quotes are in the staff tool (`site-visit/data.js`).
 
 ## Staff tool
 - `smart-home-price-calculator/` was removed on 21 Dec 2026; the folder only redirects old links to the pricing section.
